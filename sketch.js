@@ -1,10 +1,16 @@
 /// Configuration
+///////////////////
 let bodies = [];
-let numBodies = 20;
+let numBodies = 200;
 let useOrbital = false;
 let minRadius = 5;
-let maxRadius = 50;
+let maxRadius = 15;
+let backgroundColor = "black";
+let velLimit = 8;
+let gravity = 0.3;
+//////////////
 /// Global
+/////////////
 class Body {
   constructor() {
     this.pos = createVector(random(width), random(height));
@@ -43,20 +49,20 @@ class Body {
       dir.normalize();
       //console.log(dir);
 
-      let gravity = 0.2;
+      
       let gravityForce = p5.Vector.mult(dir, gravity);
 
       this.vel.add(gravityForce);
       
       
-      if(useOrbital){
+      if(useOrbital || mouseIsPressed){
         let tangent = createVector(-dir.y, dir.x);
         let orbitalSpeed = 0.3;
         let orbitalForce = p5.Vector.mult(tangent, orbitalSpeed);
         this.vel.add(orbitalForce);
       }
     }
-    this.vel.limit(8);
+    this.vel.limit(velLimit);
 
     this.pos.add(this.vel);
     
@@ -75,9 +81,9 @@ class Body {
   }
 }
 
-
+///////////
 /// Sketch
-
+///////////
 function setup() {
   createCanvas(windowWidth, windowHeight);
   noStroke()
@@ -87,8 +93,7 @@ function setup() {
 }
 
 function draw() {
-  background(255);
-  
+  background(backgroundColor);
   for (let i = 0; i < bodies.length; i++) {
     bodies[i].update(bodies, i);
     bodies[i].display();
