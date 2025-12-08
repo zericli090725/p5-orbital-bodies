@@ -7,7 +7,7 @@ let minRadius = 5;
 let maxRadius = 15;
 let backgroundColor = "black";
 let velLimit = 8;
-let gravity = 0.3;
+let gravity = 0.35;
 //////////////
 /// Global
 /////////////
